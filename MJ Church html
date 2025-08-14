@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M J Church - Financial Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .presentation-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+            margin: 20px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            page-break-after: always;
+        }
+        
+        .slide h1 {
+            font-size: 3.5em;
+            font-weight: 300;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+        
+        .slide h2 {
+            font-size: 2.5em;
+            font-weight: 400;
+            color: #34495e;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        .slide h3 {
+            font-size: 1.5em;
+            color: #7f8c8d;
+            text-align: center;
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .content-block {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .content-block h4 {
+            font-size: 1.3em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .content-block p {
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .key-takeaway {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+        
+        .financial-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .financial-table th {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .financial-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .financial-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .positive {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        
+        .negative {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .chart-bars {
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            height: 300px;
+            margin: 30px 0;
+        }
+        
+        .bar {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            min-width: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .bar-label {
+            position: absolute;
+            bottom: -60px;
+            text-align: center;
+            font-weight: 600;
+            color: #34495e;
+            width: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            line-height: 1.2;
+        }
+        
+        .bar-value {
+            position: absolute;
+            top: -30px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .swot-section {
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .strengths {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+        }
+        
+        .weaknesses {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+        
+        .opportunities {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+        }
+        
+        .threats {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+        }
+        
+        .swot-section h4 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .swot-section ul {
+            list-style: none;
+        }
+        
+        .swot-section li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .swot-section li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .questions-list {
+            space-y: 25px;
+        }
+        
+        .question-block {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+        
+        .question-block h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .question-block p {
+            line-height: 1.6;
+            color: #555;
+            font-style: italic;
+        }
+        
+        .line-chart {
+            height: 300px;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .line-point {
+            width: 12px;
+            height: 12px;
+            background: #3498db;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        @media print {
+            .slide {
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        
+        <!-- Slide 1: Title Slide -->
+        <div class="slide">
+            <h1>M J Church</h1>
+            <h3>A Comprehensive Financial & Market Analysis</h3>
+        </div>
+        
+        <!-- Slide 2: Company Snapshot -->
+        <div class="slide">
+            <h2>Company Snapshot</h2>
+            <div class="content-grid">
+                <div class="content-block">
+                    <h4>Civil Engineering</h4>
+                    <p>Core business focusing on large-scale earthworks, infrastructure, and groundworks. A key player in major UK development projects.</p>
+                </div>
+                <div class="content-block">
+                    <h4>Waste Management</h4>
+                    <p>Operates advanced recycling facilities, turning construction and commercial waste into valuable secondary aggregates. A key growth and sustainability driver.</p>
+                </div>
+                <div class="content-block">
+                    <h4>Plant Hire</h4>
+                    <p>Owns and maintains a large, modern fleet of heavy machinery, supporting its own projects and providing external hire services.</p>
+                </div>
+            </div>
+            <div class="key-takeaway">
+                A diversified, vertically integrated model that creates synergies and competitive advantages.
+            </div>
+        </div>
+        
+        <!-- Slide 3: Financial Dashboard -->
+        <div class="slide">
+            <h2>Financial Dashboard (FY23 vs FY22)</h2>
+            <table class="financial-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>FY 2023</th>
+                        <th>FY 2022</th>
+                        <th>YoY Change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Turnover</strong></td>
+                        <td>£74.6M</td>
+                        <td>£62.8M</td>
+                        <td class="positive">▲ 18.8%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operating Profit</strong></td>
+                        <td>£9.0M</td>
+                        <td>£8.9M</td>
+                        <td class="positive">▲ 1.1%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operating Margin</strong></td>
+                        <td>12.1%</td>
+                        <td>14.2%</td>
+                        <td class="negative">▼ 2.1 p.p.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Assets</strong></td>
+                        <td>£52.2M</td>
+                        <td>£45.3M</td>
+                        <td class="positive">▲ 15.2%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Net Assets</strong></td>
+                        <td>£36.0M</td>
+                        <td>£30.2M</td>
+                        <td class="positive">▲ 19.2%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Current Ratio</strong></td>
+                        <td>2.05</td>
+                        <td>2.21</td>
+                        <td class="negative">▼ Declining</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROCE</strong></td>
+                        <td>~25%</td>
+                        <td>~30%</td>
+                        <td class="negative">▼ Declining</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Slide 4: Financial Performance Analysis -->
+        <div class="slide">
+            <h2>Financial Performance Analysis</h2>
+            <h3>Growth vs. profitability, margin pressure, balance sheet strength, and efficiency metrics</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                <!-- Growth vs Profitability -->
+                <div class="chart-container">
+                    <h4 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Growth vs. Profitability</h4>
+                    <p style="text-align: center; font-size: 0.85em; color: #7f8c8d; margin-bottom: 15px; font-style: italic;">Strong revenue growth (18.8%) not translating to profit growth (1.1%) - indicating significant cost pressures</p>
+                    <div class="chart-bars" style="height: 180px;">
+                        <div class="bar" style="height: 120px;">
+                            <div class="bar-value">18.8%</div>
+                            <div class="bar-label">Turnover Growth</div>
+                        </div>
+                        <div class="bar" style="height: 6px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                            <div class="bar-value">1.1%</div>
+                            <div class="bar-label">Operating Profit Growth</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Margin Analysis -->
+                <div class="chart-container">
+                    <h4 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Margin Squeeze</h4>
+                    <p style="text-align: center; font-size: 0.85em; color: #7f8c8d; margin-bottom: 15px; font-style: italic;">Operating margin compression (2.1 p.p.) driven by rising overhead costs outpacing gross margin decline</p>
+                    <div style="display: flex; justify-content: space-around; align-items: center; height: 180px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5em; font-weight: bold; color: #3498db;">24.2% → 23.9%</div>
+                            <div style="margin-top: 8px; font-weight: 600; font-size: 0.9em;">Gross Margin</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5em; font-weight: bold; color: #e74c3c;">14.2% → 12.1%</div>
+                            <div style="margin-top: 8px; font-weight: 600; font-size: 0.9em;">Operating Margin</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Balance Sheet Strength -->
+                <div class="chart-container">
+                    <h4 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Balance Sheet Growth</h4>
+                    <p style="text-align: center; font-size: 0.85em; color: #7f8c8d; margin-bottom: 15px; font-style: italic;">Strong asset base expansion with robust equity growth - reinvestment strategy paying off</p>
+                    <div class="chart-bars" style="height: 180px;">
+                        <div class="bar" style="height: 120px;">
+                            <div class="bar-value">£52.2M</div>
+                            <div class="bar-label">Total Assets<br><small>(+15.2%)</small></div>
+                        </div>
+                        <div class="bar" style="height: 110px;">
+                            <div class="bar-value">£36.0M</div>
+                            <div class="bar-label">Net Assets<br><small>(+19.2%)</small></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ROCE Analysis -->
+                <div class="chart-container">
+                    <h4 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Return on Capital</h4>
+                    <p style="text-align: center; font-size: 0.85em; color: #7f8c8d; margin-bottom: 15px; font-style: italic;">ROCE decline (5 p.p.) typical during investment cycles - need to monitor asset utilisation recovery</p>
+                    <div class="chart-bars" style="height: 180px;">
+                        <div class="bar" style="height: 120px;">
+                            <div class="bar-value">~30%</div>
+                            <div class="bar-label">FY22 ROCE</div>
+                        </div>
+                        <div class="bar" style="height: 100px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                            <div class="bar-value">~25%</div>
+                            <div class="bar-label">FY23 ROCE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: SWOT Analysis -->
+        <div class="slide">
+            <h2>Market Position: SWOT Analysis</h2>
+            <div class="swot-grid">
+                <div class="swot-section strengths">
+                    <h4>Strengths</h4>
+                    <ul>
+                        <li>Diversified & integrated business model</li>
+                        <li>Strong balance sheet & asset base</li>
+                        <li>Established reputation (since 1974)</li>
+                        <li>Strategic location in South West</li>
+                    </ul>
+                </div>
+                <div class="swot-section weaknesses">
+                    <h4>Weaknesses</h4>
+                    <ul>
+                        <li>Declining operating margins</li>
+                        <li>Decreasing capital efficiency (ROCE)</li>
+                        <li>Potential reliance on a few large projects</li>
+                    </ul>
+                </div>
+                <div class="swot-section opportunities">
+                    <h4>Opportunities</h4>
+                    <ul>
+                        <li>Gov't infrastructure spending (HS2, roads)</li>
+                        <li>Growth in "Green Economy" & recycling</li>
+                        <li>Long-term UK housing demand</li>
+                        <li>Technological adoption (BIM, AI)</li>
+                    </ul>
+                </div>
+                <div class="swot-section threats">
+                    <h4>Threats</h4>
+                    <ul>
+                        <li>Economic downturn / recession</li>
+                        <li>Sustained cost inflation (fuel, labour)</li>
+                        <li>Intense market competition</li>
+                        <li>Skilled labour shortages</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Key Questions -->
+        <div class="slide">
+            <h2>Key Questions</h2>
+            <div class="questions-list">
+                <div class="question-block">
+                    <h4>Question 1 (Profitability):</h4>
+                    <p>"I noticed the strong 19% revenue growth didn't fully translate to operating profit. Could you elaborate on the key drivers of the increased operating costs? Was this a strategic investment in overhead for future growth, or more related to market-wide cost inflation?"</p>
+                </div>
+                <div class="question-block">
+                    <h4>Question 2 (Strategy):</h4>
+                    <p>"The integrated model across civil engineering and waste recycling is a clear strength. How does this synergy, particularly the circular economy aspect, factor into project bidding and winning new business?"</p>
+                </div>
+                <div class="question-block">
+                    <h4>Question 3 (Efficiency):</h4>
+                    <p>"The analysis shows a decline in ROCE, which is common during heavy investment cycles. As an FP&A analyst, how would you want me to track and report on asset utilisation and the projected timeline for these new investments to improve returns?"</p>
+                </div>
+                <div class="question-block">
+                    <h4>Question 4 (Future):</h4>
+                    <p>"Looking ahead at the opportunities in the green economy, what are the company's biggest ambitions for the waste management and recycling division over the next 3-5 years?"</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>
